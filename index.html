@@ -25,7 +25,7 @@ footer{padding:var(--edge)}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
 dialog{padding:0;border:0;width:100vw;max-width:none;height:100dvh;max-height:none;overflow:auto;background:white;cursor:zoom-out}
-dialog img{width: max(100%, min(200vw, 1800px));max-width:none}
+dialog .detail-frame{width: max(100%, min(200vw, 1800px));max-width:none}
 dialog button{position:fixed;right:16px;top:16px;background:white;border:1px solid black;border-radius:50%;cursor:pointer;color:black;font:24px/1 Arial;width:44px;height:44px}
 html:has(dialog[open]){overflow:hidden}
 .switch{font:inherit;letter-spacing:inherit;color:#515151;border:0;background:none;padding:0 0 0 8px;min-height:44px;min-width:44px;text-align:right;cursor:pointer;align-self:center;font-size:.88em}
@@ -34,6 +34,15 @@ html:has(dialog[open]){overflow:hidden}
 /* Normalize the warmer paper in XII at both display sizes. */
 img[src$="zo-plate-17.jpg"]{filter:brightness(1.18) contrast(1.10) grayscale(var(--gray,0%))}
 .mono{--gray:100%}
+/* Blend a deeper black point into the reflected light, keeping white fixed. */
+#plate-17 a,.detail-frame{position:relative}
+#plate-17 a::after,.detail-frame.xii::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:url("zo-plate-17.jpg") center/100% 100% no-repeat;
+ filter:brightness(1.05) contrast(1.47) grayscale(var(--gray,0%));
+ -webkit-mask-image:radial-gradient(ellipse 34% 25% at 20% 70%,black 0%,rgba(0,0,0,.91) 28%,rgba(0,0,0,.44) 63%,transparent 100%);
+ mask-image:radial-gradient(ellipse 34% 25% at 20% 70%,black 0%,rgba(0,0,0,.91) 28%,rgba(0,0,0,.44) 63%,transparent 100%);
+}
 dialog button{z-index:1}
 </style>
 <header id="cover">
@@ -93,7 +102,7 @@ dialog button{z-index:1}
 </figure>
 </main>
 <footer><span>© Zo Keck-Choeff 2026</span></footer>
-<dialog aria-label="Artwork detail"><button aria-label="Close detail">×</button><img alt=""></dialog>
+<dialog aria-label="Artwork detail"><button aria-label="Close detail">×</button><div class="detail-frame"><img alt=""></div></dialog>
 <script>
 function install(figure,variant){
  const link=figure.querySelector('a'), art=link.querySelector('img'), caption=figure.querySelector('figcaption');
@@ -111,7 +120,7 @@ function install(figure,variant){
    control.textContent=dest;
    control.dataset.mode=mono?'gray':'color';
    link.href=mono?gray:color;
-   if(figure.hasAttribute('data-monochrome')) art.classList.toggle('mono',mono);
+   if(figure.hasAttribute('data-monochrome')) link.classList.toggle('mono',mono);
    else art.src=link.href;
    art.alt=alt+(mono?', grayscale':'');
    link.setAttribute('aria-label','Open '+title+(mono?' in grayscale':'')+' at full resolution');
@@ -127,7 +136,8 @@ document.querySelectorAll("figure a").forEach(link=>{
     const art=link.querySelector("img"), box=art.getBoundingClientRect();
     const x=event.detail?(event.clientX-box.left)/box.width:0.5;
     const y=event.detail?(event.clientY-box.top)/box.height:0.5;
-    detail.classList.toggle('mono',art.classList.contains('mono'));
+    detail.parentElement.classList.toggle('mono',link.classList.contains('mono'));
+    detail.parentElement.classList.toggle('xii',link.closest('figure').id==='plate-17');
     detail.src=art.src;detail.alt=art.alt;
     detail.width=art.width; detail.height=art.height;
     viewer.showModal();
