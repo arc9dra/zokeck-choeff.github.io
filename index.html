@@ -12,11 +12,11 @@ header{height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,1f
 h1{width:100%;height:min(49vw,80vh);height:min(49vw,80svh)}
 svg,img{display:block;width:100%;height:100%}
 main{padding:10svh var(--edge) 0}
-figure{width:min(100%,max(500px,64vw,min(72svh,90vw)),1280px);max-width:100%;margin:0 auto clamp(100px,21svh,320px)}
+figure{width:min(100%,calc((100svh - 90px) * var(--ratio)));margin:0 auto clamp(100px,21svh,320px)}
 figure a{cursor:zoom-in}
 img{height:auto}
 figcaption,footer{display:flex;justify-content:space-between;align-items:baseline;font-variant-numeric:tabular-nums}
-figcaption{margin-top:20px;font-size:clamp(14px,1.05vw,20px)}
+figcaption{margin-top:14px;font-size:clamp(14px,1.05vw,20px)}
 i{font-family:"Times New Roman",serif;font-size:1.17em;letter-spacing:0}
 small{display:block;margin-top:4px;color:#515151;font-size:.88em}
 footer{padding:var(--edge)}
@@ -87,7 +87,7 @@ dialog button{z-index:1}
 <a href="zo-plate-15.jpg" aria-label="Open Untitled XI at full resolution"><img src="zo-plate-15.jpg" width="2168" height="3369" loading="lazy" decoding="async" alt="Untitled XI, marker on paper, 2026"></a>
 <figcaption><span><i>Untitled XI</i>, 2026<small>Marker on paper, 17 × 11 in.</small></span></figcaption>
 </figure>
-<figure data-gray="zo-plate-17.jpg" data-monochrome id="plate-17">
+<figure data-gray="zo-plate-17.jpg" data-monochrome id="plate-17" style="--ratio:2080/3250">
 <a href="zo-plate-17.jpg" aria-label="Open Untitled XII at full resolution"><img src="zo-plate-17.jpg" width="2080" height="3250" loading="lazy" decoding="async" alt="Untitled XII, pen and marker on paper, 2026"></a>
 <figcaption><span><i>Untitled XII</i>, 2026<small>Pen and marker on paper, 17 × 11 in.</small></span></figcaption>
 </figure>
