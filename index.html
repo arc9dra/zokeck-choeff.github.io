@@ -48,8 +48,6 @@ dialog button{z-index:1}
 #turn{position:absolute;right:0;bottom:1.56%;width:clamp(40px,10%,17svh);aspect-ratio:1;border-radius:50%;border:none;padding:0;background:black;color:white;cursor:pointer;display:grid;place-items:center;container-type:inline-size}
 #turn svg{position:absolute;inset:7%;width:86%;height:86%}
 #turn:focus-visible{outline:2px solid #000;outline-offset:3px}
-.angle{position:absolute;font:500 20cqw/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.04em}
-@media(prefers-reduced-motion:no-preference){#turn svg{transition:transform .42s ease}}
 .stage{position:relative;overflow:hidden;aspect-ratio:var(--r)}
 .stage>a,.stage>.detail-frame{position:absolute;left:50%;top:50%;width:100%;transform:translate(-50%,-50%) rotate(var(--turn,0deg))}
 .sideways .stage{aspect-ratio:calc(1 / var(--r))}
@@ -66,7 +64,6 @@ dialog button{z-index:1}
 <svg viewBox="0 0 100 100" aria-hidden="true">
 <path d="M79 65 A33 33 0 1 1 81 39 M65 32 L82 41 L89 23" fill="none" stroke="white" stroke-width="5" stroke-linejoin="round"/>
 </svg>
-<span aria-live="polite" class="angle"></span>
 </button></div>
 </header>
 <main id="works" aria-label="Selected works">
@@ -121,7 +118,7 @@ dialog button{z-index:1}
 </main>
 <dialog aria-label="Artwork detail"><button aria-label="Close detail">×</button><div class="stage"><div class="detail-frame"><img alt=""></div></div></dialog>
 <script>
-const turn=document.querySelector('#turn'), angle=turn.querySelector('.angle');
+const turn=document.querySelector('#turn');
 let turns=0;
 document.querySelectorAll('figure').forEach(figure=>{
  const a=figure.querySelector('a'), img=a.querySelector('img');
@@ -136,8 +133,6 @@ turn.addEventListener('click',()=>{
  const degrees=90*(turns%4);
  document.body.classList.toggle('sideways',turns%2===1);
  document.body.style.setProperty('--turn',degrees+'deg');
- turn.querySelector('svg').style.transform='rotate('+turns*90+'deg)';
- angle.textContent=degrees+'°';
  turn.title='Current angle: '+degrees+'°. Rotate all artworks 90° clockwise';
 });
 
