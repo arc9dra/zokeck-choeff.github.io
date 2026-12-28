@@ -34,8 +34,8 @@ html:has(dialog[open]){overflow:hidden}
 .switch{font:inherit;letter-spacing:inherit;color:#515151;border:0;background:none;padding:0 0 0 8px;min-height:44px;min-width:44px;text-align:right;cursor:pointer;align-self:center;font-size:.88em}
 .single{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .switch:hover{color:black}
-img[src$="zo-plate-17.jpg"]{filter:grayscale(var(--gray,0%))}
-.mono{--gray:100%}
+img[src$="zo-plate-17.jpg"]{filter:var(--gray-filter,none)}
+.mono{--gray-filter:grayscale(100%)}
 dialog button{z-index:1}
 #turn{position:absolute;right:0;bottom:1.56%;width:clamp(40px,10%,17svh);aspect-ratio:1;border-radius:50%;border:none;padding:0;background:black;color:white;cursor:pointer;display:grid;place-items:center;container-type:inline-size}
 #turn svg{position:absolute;inset:7%;width:86%;height:86%}
