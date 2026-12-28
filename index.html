@@ -5,12 +5,12 @@
 <title>ZO — Zo Keck-Choeff · Selected Works 2026</title>
 <style>
 *{box-sizing:border-box}
-html{background:#f7f7f7;color:black;font:normal 15px/1.3 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.025em;--edge:clamp(16px,4vw,32px);--column:min(544px,97%);--print:480px}
+html{background:#fcfcfc;color:black;font:normal 15px/1.3 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.025em;--edge:clamp(16px,4vw,32px);--column:min(544px,97%);--print:480px}
 body,h1,figure{margin:0}
 a{color:inherit;text-decoration:none;display:block}
 /* The paper stays centered. Only the rotated scans extend onto the walls. */
 body{display:flow-root;background:linear-gradient(white,white) center top / var(--column) 100% no-repeat}
-header,footer{width:var(--column);margin-inline:auto}
+header{width:var(--column);margin-inline:auto}
 header{height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;padding-inline:min(2vw,12px);container-type:inline-size}
 .word{position:relative;height:min(61cqw,80svh)}h1{width:91%;height:100%}
 svg,img{display:block;width:100%;height:100%}
@@ -18,13 +18,11 @@ main{padding:10svh 0 0}
 figure{--upright:min(var(--print),calc((100svh - 90px) * var(--ratio)));width:min(calc(100% - 2 * var(--edge)),var(--upright));margin:0 auto clamp(100px,21svh,180px)}
 figure a{cursor:zoom-in}
 img{height:auto}
-figcaption,footer{display:flex;justify-content:space-between;align-items:baseline;font-variant-numeric:tabular-nums}
+figcaption{display:flex;justify-content:space-between;align-items:baseline;font-variant-numeric:tabular-nums}
 figcaption{width:min(100%,var(--upright));margin:14px auto 0;font-size:14px}
 i{font-family:"Times New Roman",serif;font-size:1.17em;letter-spacing:0}
 small{display:block;margin-top:4px;color:#515151;font-size:.88em}
-footer{padding:var(--edge)}
 @media(max-aspect-ratio:4/5){main{padding-top:7svh}figure{margin-bottom:16svh}}
-@media(max-width:460px){footer{font-size:13px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
 dialog{padding:0;border:0;width:100vw;max-width:none;height:100dvh;max-height:none;overflow:auto;background:white;cursor:zoom-out}
@@ -121,7 +119,6 @@ dialog button{z-index:1}
 <figcaption><span><i>Untitled XII</i>, 2026<small>Pen and marker on paper, 17 × 11 in.</small></span></figcaption>
 </figure>
 </main>
-<footer><span>© Zo Keck-Choeff 2026</span></footer>
 <dialog aria-label="Artwork detail"><button aria-label="Close detail">×</button><div class="stage"><div class="detail-frame"><img alt=""></div></div></dialog>
 <script>
 const turn=document.querySelector('#turn'), angle=turn.querySelector('.angle');
