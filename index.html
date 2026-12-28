@@ -31,7 +31,10 @@ html:has(dialog[open]){overflow:hidden}
 .switch{font:inherit;letter-spacing:inherit;color:#515151;border:0;background:none;padding:0 0 0 8px;min-height:44px;min-width:44px;text-align:right;cursor:pointer;align-self:center;font-size:.88em}
 .single{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .switch:hover{color:black}
-.mono{filter:grayscale(100%)}
+/* Normalize the warmer paper in XII at both display sizes. */
+img[src$="zo-plate-17.jpg"]{filter:brightness(1.18) contrast(1.10) grayscale(var(--gray,0%))}
+.mono{--gray:100%}
+dialog button{z-index:1}
 </style>
 <header id="cover">
 <h1 aria-label="ZO"><svg aria-hidden="true" viewBox="0 0 1000 510" preserveAspectRatio="none">
