@@ -34,18 +34,6 @@ html:has(dialog[open]){overflow:hidden}
 .switch{font:inherit;letter-spacing:inherit;color:#515151;border:0;background:none;padding:0 0 0 8px;min-height:44px;min-width:44px;text-align:right;cursor:pointer;align-self:center;font-size:.88em}
 .single{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .switch:hover{color:black}
-/* Normalize the warmer paper in XII at both display sizes. */
-img[src$="zo-plate-17.jpg?v=2dc77f7"]{filter:brightness(1.18) contrast(1.10) grayscale(var(--gray,0%))}
-.mono{--gray:100%}
-/* Blend a deeper black point into the reflected light, keeping white fixed. */
-
-#plate-17 a::after,.detail-frame.xii::after{
- content:"";position:absolute;inset:0;pointer-events:none;
- background:url("zo-plate-17.jpg?v=2dc77f7") center/100% 100% no-repeat;
- filter:brightness(1.05) contrast(1.47) grayscale(var(--gray,0%));
- -webkit-mask-image:radial-gradient(ellipse 34% 25% at 20% 70%,black 0%,rgba(0,0,0,.91) 28%,rgba(0,0,0,.44) 63%,transparent 100%);
- mask-image:radial-gradient(ellipse 34% 25% at 20% 70%,black 0%,rgba(0,0,0,.91) 28%,rgba(0,0,0,.44) 63%,transparent 100%);
-}
 dialog button{z-index:1}
 #turn{position:absolute;right:0;bottom:1.56%;width:clamp(40px,10%,17svh);aspect-ratio:1;border-radius:50%;border:none;padding:0;background:black;color:white;cursor:pointer;display:grid;place-items:center;container-type:inline-size}
 #turn svg{position:absolute;inset:7%;width:86%;height:86%}
@@ -113,8 +101,8 @@ dialog button{z-index:1}
 <a href="zo-plate-15.jpg" aria-label="Open Untitled XI at full resolution"><img src="zo-plate-15.jpg" width="2168" height="3369" loading="lazy" decoding="async" alt="Untitled XI, marker on paper, 2026"></a>
 <figcaption><span><i>Untitled XI</i>, 2026<small>Marker on paper, 17 × 11 in.</small></span></figcaption>
 </figure>
-<figure data-gray="zo-plate-17.jpg?v=2dc77f7" data-monochrome id="plate-17" style="--ratio:2080/3250">
-<a href="zo-plate-17.jpg?v=2dc77f7" aria-label="Open Untitled XII at full resolution"><img src="zo-plate-17.jpg?v=2dc77f7" width="2080" height="3250" loading="lazy" decoding="async" alt="Untitled XII, pen and marker on paper, 2026"></a>
+<figure data-gray="zo-plate-18.jpg" id="plate-17" style="--ratio:2080/3250">
+<a href="zo-plate-17.jpg" aria-label="Open Untitled XII at full resolution"><img src="zo-plate-17.jpg" width="2080" height="3250" loading="lazy" decoding="async" alt="Untitled XII, pen and marker on paper, 2026"></a>
 <figcaption><span><i>Untitled XII</i>, 2026<small>Pen and marker on paper, 17 × 11 in.</small></span></figcaption>
 </figure>
 </main>
@@ -154,8 +142,7 @@ function install(figure,variant){
    control.textContent=dest;
    control.dataset.mode=mono?'gray':'color';
    link.href=mono?gray:color;
-   if(figure.hasAttribute('data-monochrome')) link.classList.toggle('mono',mono);
-   else art.src=link.href;
+   art.src=link.href;
    art.alt=alt+(mono?', grayscale':'');
    link.setAttribute('aria-label','Open '+title+(mono?' in grayscale':'')+' at full resolution');
  }
@@ -170,8 +157,6 @@ document.querySelectorAll("figure a").forEach(link=>{
     const art=link.querySelector("img"), box=art.getBoundingClientRect();
     const x=event.detail?(event.clientX-box.left)/box.width:0.5;
     const y=event.detail?(event.clientY-box.top)/box.height:0.5;
-    detail.parentElement.classList.toggle('mono',link.classList.contains('mono'));
-    detail.parentElement.classList.toggle('xii',link.closest('figure').id==='plate-17');
     viewer.style.setProperty('--r',link.closest('figure').style.getPropertyValue('--r'));
     detail.src=art.src;detail.alt=art.alt;
     detail.width=art.width; detail.height=art.height;
