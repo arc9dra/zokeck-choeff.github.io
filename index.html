@@ -57,31 +57,31 @@ dialog button{z-index:1}
 </button></div>
 </header>
 <main id="works" aria-label="Selected works">
-<figure id="plate-01" style="--ratio:2274/3036">
+<figure data-alternate="zo-plate-01-alternate.jpg" id="plate-01" style="--ratio:2274/3036">
 <a href="zo-plate-01.jpg" aria-label="Open Untitled I at full resolution"><img src="zo-plate-01.jpg" width="2274" height="3036" loading="eager" decoding="async" alt="Untitled I, pen on paper, 2026"></a>
 <figcaption><span><i>Untitled I</i>, 2026<small>Pen on paper, 12 × 9 in.</small></span></figcaption>
 </figure>
-<figure id="plate-02" style="--ratio:2276/3039">
+<figure data-alternate="zo-plate-02-alternate.jpg" id="plate-02" style="--ratio:2276/3039">
 <a href="zo-plate-02.jpg" aria-label="Open Untitled II at full resolution"><img src="zo-plate-02.jpg" width="2276" height="3039" loading="lazy" decoding="async" alt="Untitled II, pen on paper, 2026"></a>
 <figcaption><span><i>Untitled II</i>, 2026<small>Pen on paper, 12 × 9 in.</small></span></figcaption>
 </figure>
-<figure id="plate-03" style="--ratio:2314/3088">
+<figure data-alternate="zo-plate-03-alternate.jpg" id="plate-03" style="--ratio:2314/3088">
 <a href="zo-plate-03.jpg" aria-label="Open Untitled III at full resolution"><img src="zo-plate-03.jpg" width="2314" height="3088" loading="lazy" decoding="async" alt="Untitled III, pen on paper, 2026"></a>
 <figcaption><span><i>Untitled III</i>, 2026<small>Pen on paper, 12 × 9 in.</small></span></figcaption>
 </figure>
-<figure id="plate-04" style="--ratio:2214/2976">
+<figure data-alternate="zo-plate-04-alternate.jpg" id="plate-04" style="--ratio:2214/2976">
 <a href="zo-plate-04.jpg" aria-label="Open Untitled IV at full resolution"><img src="zo-plate-04.jpg" width="2214" height="2976" loading="lazy" decoding="async" alt="Untitled IV, pen on paper, 2026"></a>
 <figcaption><span><i>Untitled IV</i>, 2026<small>Pen on paper, 12 × 9 in.</small></span></figcaption>
 </figure>
-<figure id="plate-06" style="--ratio:2337/3108">
+<figure data-alternate="zo-plate-06-alternate.jpg" id="plate-06" style="--ratio:2337/3108">
 <a href="zo-plate-06.jpg" aria-label="Open Untitled V (photo) at full resolution"><img src="zo-plate-06.jpg" width="2337" height="3108" loading="lazy" decoding="async" alt="Untitled V (photo), pen on paper, 2026"></a>
 <figcaption><span><i>Untitled V (photo)</i>, 2026<small>Pen on paper, 12 × 9 in.</small></span></figcaption>
 </figure>
-<figure id="plate-07" style="--ratio:2396/3192">
+<figure data-alternate="zo-plate-07-alternate.jpg" id="plate-07" style="--ratio:2396/3192">
 <a href="zo-plate-07.jpg" aria-label="Open Untitled VI at full resolution"><img src="zo-plate-07.jpg" width="2396" height="3192" loading="lazy" decoding="async" alt="Untitled VI, pen on paper, 2026"></a>
 <figcaption><span><i>Untitled VI</i>, 2026<small>Pen on paper, 12 × 9 in.</small></span></figcaption>
 </figure>
-<figure id="plate-08" style="--ratio:2239/2986">
+<figure data-alternate="zo-plate-08-alternate.jpg" id="plate-08" style="--ratio:2239/2986">
 <a href="zo-plate-08.jpg" aria-label="Open Untitled VII at full resolution"><img src="zo-plate-08.jpg" width="2239" height="2986" loading="lazy" decoding="async" alt="Untitled VII, pen on paper, 2026"></a>
 <figcaption><span><i>Untitled VII</i>, 2026<small>Pen on paper, 12 × 9 in.</small></span></figcaption>
 </figure>
@@ -126,30 +126,38 @@ turn.addEventListener('click',()=>{
  turn.title='Current angle: '+degrees+'°. Rotate all artworks 90° clockwise';
 });
 
-function install(figure,variant){
+function install(figure){
  const link=figure.querySelector('a'), art=link.querySelector('img'), caption=figure.querySelector('figcaption');
- const color=art.getAttribute('src'), gray=figure.dataset.gray, alt=art.alt;
+ const original=art.getAttribute('src'), alt=art.alt;
  const title=figure.querySelector('i').textContent;
+ const pen=!!figure.dataset.alternate;
+ const variant=figure.dataset.alternate || figure.dataset.gray;
+ const onLabel=pen?'Alternate':'Grayscale', offLabel=pen?'Original':'Color';
+ const description=pen?'alternate, light ink on a dark background':'grayscale';
  const control=document.createElement('button');
  control.type='button';
- control.className='switch '+variant;
+ control.className='switch single';
  caption.append(control);
- function show(mono){
-   const dest=mono?'Color':'Grayscale';
+ let active=false;
+ function show(next){
+   active=next;
+   const dest=active?offLabel:onLabel;
    const label='View '+dest.toLowerCase()+' — '+title;
    control.setAttribute('aria-label',label);
    control.title=label;
    control.textContent=dest;
-   control.dataset.mode=mono?'gray':'color';
-   link.href=mono?gray:color;
-   art.src=link.href;
-   art.alt=alt+(mono?', grayscale':'');
-   link.setAttribute('aria-label','Open '+title+(mono?' in grayscale':'')+' at full resolution');
+   control.dataset.mode=active?(pen?'alternate':'gray'):(pen?'original':'color');
+   const src=active?variant:original;
+   link.setAttribute('href',src);
+   if(art.getAttribute('src')!==src) art.src=src;
+   art.alt=alt+(active?', '+description:'');
+   link.setAttribute('aria-label','Open '+title+(active?', '+description:'')+' at full resolution');
  }
- control.addEventListener('click',()=>show(control.dataset.mode!=='gray'));
+ control.addEventListener('click',()=>show(!active));
+ art.addEventListener('error',()=>{if(active) show(false)});
  show(false);
 }
-document.querySelectorAll('figure[data-gray]').forEach(figure=>install(figure,'single'));
+document.querySelectorAll('figure[data-gray],figure[data-alternate]').forEach(install);
 const viewer=document.querySelector("dialog"), detail=viewer.querySelector("img");
 document.querySelectorAll("figure a").forEach(link=>{
   link.addEventListener("click",event=>{
